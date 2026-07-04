@@ -69,7 +69,7 @@ const services = [
       { name: "Prořez keře - velký keř", price: "800 Kč/ks" },
       { name: "Stromy (ovocné a mladší)", price: "900 Kč/ks" },
       { name: "Stromy (starší / velký prořez)", price: "2500 Kč/ks" },
-      { name: "Práce ve svahu (příplatek)", price: "+15 Kč/m" }
+      { name: "Práce ve svahu (příplatek)", price: "+15 až +30 Kč/m | +75 až +600 Kč/ks" }
     ]
   },
   {
@@ -188,7 +188,7 @@ const pricingData = [
     { name: "Prořez keře | velký keř", price: "800 Kč / ks" },
     { name: "Prořez ovocných a mladších stromů", price: "900 Kč / ks" },
     { name: "Prořez starších stromů / rozsáhlý", price: "2500 Kč / ks" },
-    { name: "Práce ve svahu | příplatek", price: "+15 Kč / m" },
+    { name: "Práce ve svahu | příplatek (ploty / keře a stromy)", price: "+15 až +30 Kč / m | (+75 až +600 Kč / ks)" },
   ]},
   { category: "Ostatní", icon: Snowflake, items: [
     { name: "Doprava", price: "12 Kč / km | (z Liberce)" },
@@ -317,6 +317,41 @@ const getDistanceByPsc = (psc: string): number => {
   return 40; // default pro velmi vzdálené lokality
 };
 
+const getSlopeSurchargeForItem = (item: ServiceItem): number => {
+  if (item.service === "Sekání trávy") {
+    return 2;
+  }
+  if (item.service === "Úklid listí a bioodpadu") {
+    return 2;
+  }
+  if (item.service === "Střih keřů, plotů a stromů") {
+    if (!item.subOption) return 15;
+    if (item.subOption.includes("Nižší živé ploty")) {
+      return 15;
+    }
+    if (item.subOption.includes("Vyšší živé ploty")) {
+      return 30;
+    }
+    if (item.subOption.includes("malý keř")) {
+      return 75;
+    }
+    if (item.subOption.includes("střední keř")) {
+      return 125;
+    }
+    if (item.subOption.includes("velký keř")) {
+      return 200;
+    }
+    if (item.subOption.includes("ovocných a mladších")) {
+      return 250;
+    }
+    if (item.subOption.includes("starších stromů / rozsáhlý")) {
+      return 600;
+    }
+    return 15;
+  }
+  return 0;
+};
+
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -412,10 +447,13 @@ export default function App() {
       let itemTotal = basePrice * item.quantity;
       let label = `${item.service}${item.subOption ? ` (${item.subOption})` : ''}${labelAddition}`;
       
-      if (item.isSlope && config.hasSlope && config.slopeSurcharge) {
-        const surcharge = config.slopeSurcharge * item.quantity;
-        itemTotal += surcharge;
-        label += ` + příplatek za svah`;
+      if (item.isSlope && config.hasSlope) {
+        const surchargeVal = getSlopeSurchargeForItem(item);
+        if (surchargeVal > 0) {
+          const surcharge = surchargeVal * item.quantity;
+          itemTotal += surcharge;
+          label += ` + příplatek za svah`;
+        }
       }
 
       if (config.estimateLogic) {
@@ -611,9 +649,12 @@ export default function App() {
       let lineLabel = `${item.service}${item.subOption ? ` (${item.subOption})` : ''}${lineLabelAddition}`;
       lines.push(`${lineLabel} | ${item.quantity} ${currentUnit} | ${baseItemTotal.toLocaleString()} Kč`);
       
-      if (item.isSlope && config.hasSlope && config.slopeSurcharge) {
-        const surcharge = config.slopeSurcharge * item.quantity;
-        lines.push(`  + Příplatek za práci ve svahu | ${item.quantity} ${currentUnit} | +${surcharge.toLocaleString()} Kč`);
+      if (item.isSlope && config.hasSlope) {
+        const surchargeVal = getSlopeSurchargeForItem(item);
+        if (surchargeVal > 0) {
+          const surcharge = surchargeVal * item.quantity;
+          lines.push(`  + Příplatek za práci ve svahu | ${item.quantity} ${currentUnit} | +${surcharge.toLocaleString()} Kč`);
+        }
       }
 
       // Bio waste calculation logic (sync with getPriceBreakdown)
