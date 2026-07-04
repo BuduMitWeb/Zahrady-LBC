@@ -81,8 +81,11 @@ const services = [
     image: "https://images.pexels.com/photos/59659/pexels-photo-59659.jpeg?auto=compress&cs=tinysrgb&w=800",
     detailedPrices: [
       { name: "Pletí plevele", price: "800 Kč/hod" },
-      { name: "Mulčování a výsadba", price: "800 Kč/hod" },
-      { name: "Doplnění zeminy", price: "800 Kč/hod" }
+      { name: "Mulčování a hnojení", price: "800 Kč/hod" },
+      { name: "Doplnění zeminy", price: "800 Kč/hod" },
+      { name: "Výsadba květin a menších keřů", price: "800 Kč/hod" },
+      { name: "Výsadba nového stromu (bez ceny stromu)", price: "1500 Kč/ks" },
+      { name: "Instalace opory pro strom (včetně materiálu)", price: "1200 Kč/ks" }
     ]
   },
   {
@@ -178,7 +181,9 @@ const pricingData = [
     { name: "Pletí plevele", price: "800 Kč / hod" },
     { name: "Mulčování", price: "800 Kč / hod | (+materiál)" },
     { name: "Doplnění zeminy", price: "800 Kč / hod | (+materiál)" },
-    { name: "Výsadba", price: "800 Kč / hod | (+materiál)" },
+    { name: "Výsadba květin a menších keřů", price: "800 Kč / hod | (+materiál)" },
+    { name: "Výsadba nového stromu | (bez ceny stromu)", price: "1500 Kč / ks" },
+    { name: "Instalace opory pro strom | (včetně materiálu)", price: "1200 Kč / ks" },
   ]},
   { category: "Střih keřů, plotů a stromů", icon: Trees, items: [
     { name: "Nižší živé ploty | do 2 m", price: "60 Kč / m" },
@@ -247,9 +252,17 @@ const SERVICE_CONFIG: Record<string, {
     unit: "hod",
     basePrice: 800,
   },
-  "Výsadba": {
+  "Výsadba květin a menších keřů": {
     unit: "hod",
     basePrice: 800,
+  },
+  "Výsadba nového stromu (bez ceny stromu)": {
+    unit: "ks",
+    basePrice: 1500,
+  },
+  "Instalace opory pro strom (včetně materiálu)": {
+    unit: "ks",
+    basePrice: 1200,
   },
   "Péče o trávník": {
     unit: "m²",
