@@ -1546,7 +1546,7 @@ export default function App() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            {['O nás', 'Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
+            {['Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase().replace(' ', '-').replace('á', 'a')}`}
@@ -1610,7 +1610,7 @@ export default function App() {
             className="fixed inset-0 z-40 bg-white pt-24 px-6 md:hidden"
           >
             <div className="flex flex-col gap-6">
-              {['O nás', 'Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
+              {['Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
                 <a 
                   key={item} 
                   href={`#${item.toLowerCase().replace(' ', '-').replace('á', 'a')}`}
@@ -2263,9 +2263,12 @@ export default function App() {
           
           <div className="text-center md:text-left">
             <p className="text-base font-bold">
-              © {new Date().getFullYear()} Zahrady LBC | IČO: 23217375
+              © {new Date().getFullYear()} Zahrady LBC
             </p>
-            <p className="text-sm mt-1 font-medium">Údržba zeleně v Liberci, Jablonci, Turnově a okolí</p>
+            <p className="text-xs mt-1 text-stone-400 font-medium">Údržba zeleně v Liberci, Jablonci, Turnově a okolí</p>
+            <p className="text-sm mt-2 font-bold text-stone-600">
+              Designed by <a href="http://budumitweb.cz/" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:text-brand-700 hover:underline transition-all">BuduMítWeb</a>
+            </p>
           </div>
           
           <div className="flex gap-8 text-sm font-bold uppercase tracking-widest">
