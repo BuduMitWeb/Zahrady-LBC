@@ -1546,7 +1546,7 @@ export default function App() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            {['Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
+            {['Služby', 'Ceník', 'Reference', 'Kontakt'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase().replace(' ', '-').replace('á', 'a')}`}
@@ -1610,7 +1610,7 @@ export default function App() {
             className="fixed inset-0 z-40 bg-white pt-24 px-6 md:hidden"
           >
             <div className="flex flex-col gap-6">
-              {['Služby', 'Reference', 'Ceník', 'Kontakt'].map((item) => (
+              {['Služby', 'Ceník', 'Reference', 'Kontakt'].map((item) => (
                 <a 
                   key={item} 
                   href={`#${item.toLowerCase().replace(' ', '-').replace('á', 'a')}`}
@@ -1647,10 +1647,12 @@ export default function App() {
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <motion.div 
             animate={{ 
-              scale: [1, 1.15],
+              scale: [1, 1.08, 1.04, 1],
+              x: ["0%", "-2%", "1.5%", "0%"],
+              y: ["0%", "-2%", "1%", "0%"]
             }}
             transition={{ 
-              duration: 15, 
+              duration: 12, 
               repeat: Infinity, 
               repeatType: "reverse",
               ease: "easeInOut" 
@@ -1658,14 +1660,12 @@ export default function App() {
             className="absolute inset-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=2000" 
+              src="https://i.imgur.com/hNYs9rX.jpg" 
               alt="Zelená zahrada" 
-              className="w-full h-full object-cover opacity-85"
+              className="w-full h-full object-cover object-bottom opacity-100"
               referrerPolicy="no-referrer"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-transparent to-white/30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-stone-50/40" />
           
           {/* Floating leaves/greenery */}
           <motion.div 
@@ -1684,38 +1684,39 @@ export default function App() {
           </motion.div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 w-full">
+        <div className="max-w-7xl mx-auto px-6 w-full py-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
+              className="glass p-5 md:p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/50 shadow-xl w-fit max-w-[420px]"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100 text-brand-700 text-sm font-bold uppercase tracking-wider mb-6">
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-400 animate-ping" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="w-2 h-2 rounded-full bg-brand-500 animate-ping" />
                 Liberec a okolí
               </div>
-              <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 tracking-tight">
-                <span className="text-stone-900">
-                  Zahrady <span className="text-brand-400 text-outline-sm">LBC</span>
-                </span>
+              <h1 className="text-3xl md:text-5xl font-bold leading-[1.1] mb-4 tracking-tight text-stone-900">
+                Zahrady <span className="text-brand-600">LBC</span>
                 <br />
-                <span className="text-2xl md:text-4xl text-brand-400 text-outline-sm font-semibold block mt-4">
+                <span className="text-xl md:text-3xl text-brand-700 font-semibold block mt-2">
                   Péče o vaši zeleň
                 </span>
               </h1>
-              <p className="text-xl text-brand-100 text-outline-sm mb-8 max-w-lg leading-relaxed font-bold">
-                Údržba zeleně pro firmy, SVJ i soukromé zahrady.
+              <p className="text-sm md:text-base text-stone-700 mb-6 leading-relaxed font-medium">
+                Údržba zeleně pro firmy, SVJ i <span className="whitespace-nowrap">soukromé zahrady</span>.
                 <br />
-                Jednorázově i pravidelně v Liberci, Jablonci, Turnově a širokém okolí.
+                Jednorázově i pravidelně v Liberci, Jablonci,
+                <br />
+                Turnově a širokém okolí.
               </p>
               <div className="flex flex-wrap gap-4">
                 <button 
                   onClick={() => setView('calculator')}
-                  className="bg-brand-500 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-brand-600 transition-all hover:shadow-xl hover:shadow-brand-500/30 group"
+                  className="bg-brand-500 text-white px-6 py-3 rounded-xl font-bold text-sm md:text-base flex items-center gap-2 hover:bg-brand-600 transition-all hover:shadow-xl hover:shadow-brand-500/30 group"
                 >
                   Nezávazná poptávka
-                  <ChevronRight className="group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="group-hover:translate-x-1 transition-transform w-4 h-4" />
                 </button>
               </div>
             </motion.div>
@@ -1886,66 +1887,66 @@ export default function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="kontakt" className="pt-20 pb-24 md:pt-24 md:pb-32 lg:pt-32 lg:pb-40 px-6 md:px-12 lg:px-24 relative overflow-hidden scroll-mt-24">
-        {/* Background Image with Dark Overlay */}
+      <section id="kontakt" className="py-20 md:py-28 px-6 md:px-12 lg:px-24 relative overflow-hidden scroll-mt-24">
+        {/* Background Image */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center"
           style={{ 
-            backgroundImage: 'url("https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2000&auto=format&fit=crop")',
+            backgroundImage: 'url("https://i.imgur.com/JABjOgT.jpg")',
           }}
         />
-        <div className="absolute inset-0 z-0 bg-stone-950/60 backdrop-blur-[1px]" />
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-[1fr_1.8fr] gap-12 items-center">
+          <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-16 items-center">
             <div className="text-white">
-              <h2 className="text-sm font-bold text-brand-400 uppercase tracking-[0.2em] mb-4">Kontakt</h2>
-              <p className="text-3xl md:text-4xl font-bold mb-8 leading-tight tracking-tight">
+              <h2 className="text-sm font-bold text-brand-300 uppercase tracking-[0.2em] mb-3 drop-shadow">Kontakt</h2>
+              <p className="text-3xl md:text-5xl font-bold mb-8 leading-tight tracking-tight drop-shadow-md">
                 Pojďme se postarat <br />
-                <span className="text-brand-400">o vaši zeleň</span>
+                <span className="text-brand-300">o vaši zeleň</span>
               </p>
               
-              <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-10 mt-10 px-4 md:px-0">
-                <div className="flex flex-col items-center md:items-start gap-6 group">
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all border border-white/10 shrink-0 shadow-lg">
-                    <Mail size={28} />
+              <div className="space-y-6">
+                <div className="flex items-center gap-5 bg-stone-900/60 backdrop-blur-md p-5 md:p-6 rounded-2xl border border-white/20 shadow-xl">
+                  <div className="w-14 h-14 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 shadow-lg">
+                    <Mail size={26} />
                   </div>
-                  <div className="text-center md:text-left">
-                    <p className="text-brand-400 text-xs font-bold uppercase tracking-[0.2em] mb-2">E-mailová adresa</p>
-                    <p className="text-2xl font-bold tracking-tight">zahradnik.lbc@gmail.com</p>
+                  <div>
+                    <p className="text-brand-300 text-xs font-bold uppercase tracking-wider mb-1">E-mailová adresa</p>
+                    <p className="text-xl md:text-2xl font-bold tracking-tight text-white">zahradnik.lbc@gmail.com</p>
                   </div>
                 </div>
                 
-                <div className="flex flex-col items-center md:items-start gap-6 group">
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all border border-white/10 shrink-0 shadow-lg">
-                    <MapPin size={28} />
+                <div className="flex items-center gap-5 bg-stone-900/60 backdrop-blur-md p-5 md:p-6 rounded-2xl border border-white/20 shadow-xl">
+                  <div className="w-14 h-14 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 shadow-lg">
+                    <MapPin size={26} />
                   </div>
-                  <div className="text-center md:text-left">
-                    <p className="text-brand-400 text-xs font-bold uppercase tracking-[0.2em] mb-2">Působnost služeb</p>
-                    <p className="text-2xl font-bold tracking-tight">Liberec, Jablonec, Turnov <br className="hidden md:block" /> a celé široké okolí</p>
+                  <div>
+                    <p className="text-brand-300 text-xs font-bold uppercase tracking-wider mb-1">Působnost služeb</p>
+                    <p className="text-lg md:text-xl font-bold tracking-tight text-white">Liberec, Jablonec, Turnov a okolí</p>
                   </div>
                 </div>
+              </div>
 
-                <div className="pt-6 border-t border-white/10 col-span-full">
-                  <div className="flex flex-col items-center md:items-start gap-1">
-                    <span className="text-stone-300 text-xs font-bold uppercase tracking-widest">Fakturační údaje</span>
-                    <span className="text-lg font-bold">IČO: 23217375</span>
-                  </div>
-                </div>
+              <div className="mt-8 pt-4 border-t border-white/30 flex flex-wrap items-center justify-between text-sm text-white font-medium gap-2 drop-shadow">
+                <span><strong>Fakturační údaje:</strong> IČO: 23217375</span>
+                <span className="text-brand-300 font-bold">Liberecký kraj</span>
               </div>
             </div>
 
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-12 text-stone-900 shadow-2xl shadow-black/50 flex flex-col items-center justify-center text-center">
-              <div className="w-20 h-20 bg-brand-100 text-brand-500 rounded-3xl flex items-center justify-center mb-6">
-                <Calculator size={40} />
+            <div className="bg-white rounded-3xl p-8 md:p-10 text-stone-900 shadow-2xl border border-white/50 flex flex-col items-center text-center">
+              <div className="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center mb-5">
+                <Calculator size={32} />
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold mb-6">Cenová kalkulačka</h3>
+              <h3 className="text-2xl md:text-3xl font-bold mb-3">Cenová kalkulačka</h3>
+              <p className="text-stone-600 mb-8 font-medium max-w-sm text-base leading-relaxed">
+                Spočítejte si orientační cenu údržby zeleně pro vaši zahradu během minuty.
+              </p>
               <button 
                 onClick={() => setView('calculator')}
-                className="bg-brand-500 text-white px-8 py-6 rounded-2xl font-bold text-lg hover:bg-brand-600 transition-all hover:shadow-xl hover:shadow-brand-500/20 active:scale-[0.98] flex items-center gap-4 group max-w-md leading-tight"
+                className="w-full bg-brand-500 text-white px-6 py-4 rounded-2xl font-bold text-base md:text-lg hover:bg-brand-600 transition-all hover:shadow-xl hover:shadow-brand-500/25 active:scale-[0.98] flex items-center justify-center gap-3 group cursor-pointer"
               >
                 <span>Získejte cenovou nabídku ihned</span>
-                <ArrowRight className="shrink-0 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={20} className="shrink-0 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>
@@ -2008,6 +2009,12 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-12">
             {[
               {
+                title: "Regenerace trávníku",
+                description: "Kompletní regenerace a obnova trávního porostu.",
+                before: "https://i.imgur.com/mWfBY5T.jpg",
+                after: "https://i.imgur.com/aL319mt.jpg"
+              },
+              {
                 title: "Revitalizace záhonu",
                 description: "Odstranění staré textilie a kamínků, nová výsadba a mulčování.",
                 before: "https://i.imgur.com/NoVlchO.jpg",
@@ -2036,12 +2043,6 @@ export default function App() {
                 description: "Ukázka rozdílu po sečení rotační sekačkou se sběrem.",
                 before: "https://i.imgur.com/j4vFXR0.jpg",
                 after: "https://i.imgur.com/6rfjUjj.jpg"
-              },
-              {
-                title: "Vyčištění zarostlého pozemku",
-                description: "Vyčištění plochy od hustých náletů a příprava na další údržbu.",
-                before: "https://i.imgur.com/w2p9llt.jpg",
-                after: "https://i.imgur.com/rQgBu9t.jpg"
               }
             ].map((ref, idx) => (
               <motion.div
