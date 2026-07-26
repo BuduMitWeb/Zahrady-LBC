@@ -44,14 +44,15 @@ const services = [
     description: "Pravidelné i jednorázové sečení trávníků všech rozměrů, od malých zahrad po velké firemní areály.",
     longDescription: "Zajistíme zkrácení vašeho trávníku. Nabízíme sečení rotačními sekačkami se sběrem do koše, mulčování vysoké trávy i sečení křovinořezem v těžko přístupných místech nebo svazích. Odvážíme a ekologicky likvidujeme veškerý vzniklý bioodpad.",
     icon: Sprout,
-    price: "od 2 Kč/m²",
+    price: "od 2,5 Kč/m²",
     image: "https://images.pexels.com/photos/20113318/pexels-photo-20113318.jpeg?auto=compress&cs=tinysrgb&w=800",
     detailedPrices: [
-      { name: "Sekačkou bez sběru (do 10 cm)", price: "2 Kč/m²" },
-      { name: "Sekačkou se sběrem (do 10 cm)", price: "2,5 Kč/m²" },
-      { name: "Středně vysoká tráva (10–15 cm) se sběrem", price: "5 Kč/m²" },
-      { name: "Vysoká tráva (15–20 cm) se sběrem", price: "8,5 Kč/m²" },
-      { name: "Křovinořez (do 25 cm) bez sběru", price: "6 Kč/m²" }
+      { name: "Do 7 cm (udržovaný trávník) - bez sběru", price: "2,5 Kč/m²" },
+      { name: "Do 7 cm (udržovaný trávník) - se sběrem", price: "3,5 Kč/m²" },
+      { name: "Po kotníky (cca 8–12 cm)", price: "3 Kč/m² (se sběrem 4,2 Kč/m²)" },
+      { name: "Po lýtka (cca 13–25 cm)", price: "3,5 Kč/m² (se sběrem 5 Kč/m²)" },
+      { name: "Po kolena (cca 26–50 cm) – křovinořez", price: "5 Kč/m² (se sběrem 8 Kč/m²)" },
+      { name: "Do pasu / Náletové dřeviny (nad 50 cm) – křovinořez", price: "7 Kč/m² (se sběrem 10 Kč/m²)" }
     ]
   },
   {
@@ -156,14 +157,13 @@ const specializations = [
 
 const pricingData = [
   { category: "Sekání", icon: Leaf, items: [
-    { name: "Sekání trávy sekačkou bez sběru | do 10 cm", price: "2 Kč / m²" },
-    { name: "Sekání trávy sekačkou se sběrem | do 10 cm", price: "2,5 Kč / m²" },
-    { name: "Sekání středně vysoké trávy se sběrem | 10–15 cm", price: "5 Kč / m²" },
-    { name: "Sekání trávy se sběrem | 15–20 cm", price: "8,5 Kč / m²" },
+    { name: "Do 7 cm (udržovaný trávník) | bez sběru", price: "2,5 Kč / m²" },
+    { name: "Do 7 cm (udržovaný trávník) | se sběrem", price: "3,5 Kč / m²" },
+    { name: "Po kotníky (cca 8–12 cm) | koeficient 1.2", price: "3 Kč / m² (se sběrem 4,2 Kč / m²)" },
+    { name: "Po lýtka (cca 13–25 cm) | koeficient 1.5", price: "3,5 Kč / m² (se sběrem 5 Kč / m²)" },
+    { name: "Po kolena (cca 26–50 cm) | křovinořez (koef. 2.0)", price: "5 Kč / m² (se sběrem 8 Kč / m²)" },
+    { name: "Do pasu / Náletové dřeviny (nad 50 cm) | křovinořez (koef. 2.8)", price: "7 Kč / m² (se sběrem 10 Kč / m²)" },
     { name: "Sekání trávy ve svahu | příplatek", price: "+2 Kč / m²" },
-    { name: "Sekání křovinořezem bez sběru | do 25 cm", price: "6 Kč / m²" },
-    { name: "Sekání křovinořezem bez sběru | 30–50 cm", price: "9 Kč / m²" },
-    { name: "Sekání křovinořezem bez sběru | 50–100 cm", price: "16 Kč / m²" },
   ]},
   { category: "Péče o trávník", icon: Leaf, items: [
     { name: "Balíček Standard | (běžná údržba: vertikutace, topdressing, hnojení, dosev)", price: "60 Kč / m²" },
@@ -214,17 +214,16 @@ const SERVICE_CONFIG: Record<string, {
 }> = {
   "Sekání trávy": {
     unit: "m²",
-    basePrice: 2,
+    basePrice: 2.5,
     hasSlope: true,
     slopeSurcharge: 2,
     bioWasteFactor: 0.003,
     subOptions: [
-      { label: "Nízká tráva sekačkou (do 10 cm)", price: 2 },
-      { label: "Středně vysoká tráva sekačkou (10–15 cm)", price: 4.5 },
-      { label: "Vysoká tráva sekačkou (15–20 cm)", price: 8 },
-      { label: "Křovinořez (do 25 cm)", price: 6 },
-      { label: "Křovinořez (30–50 cm)", price: 9 },
-      { label: "Křovinořez (50–100 cm)", price: 16 },
+      { label: "Do 7 cm (udržovaný trávník)", price: 2.5 },
+      { label: "Po kotníky (cca 8–12 cm)", price: 3 },
+      { label: "Po lýtka (cca 13–25 cm)", price: 3.5 },
+      { label: "Po kolena (cca 26–50 cm) – křovinořez", price: 5 },
+      { label: "Do pasu / Nálety (nad 50 cm) – křovinořez", price: 7 },
     ]
   },
   "Střih keřů, plotů a stromů": {
@@ -300,6 +299,7 @@ interface ServiceItem {
   quantity: number;
   subOption?: string;
   isSlope?: boolean;
+  collectGrass?: boolean;
   disposeBioWaste?: boolean;
 }
 
@@ -385,8 +385,8 @@ export default function App() {
     address: '',
     message: '',
     items: [
-      { id: Math.random().toString(36).substr(2, 9), service: "Sekání trávy", quantity: 0, subOption: "Nízká tráva sekačkou (do 10 cm)", isSlope: false, disposeBioWaste: true },
-      { id: Math.random().toString(36).substr(2, 9), service: "Žádná", quantity: 0, isSlope: false, disposeBioWaste: true },
+      { id: Math.random().toString(36).substr(2, 9), service: "Sekání trávy", quantity: 0, subOption: "Do 7 cm (udržovaný trávník)", isSlope: false, collectGrass: true, disposeBioWaste: true },
+      { id: Math.random().toString(36).substr(2, 9), service: "Žádná", quantity: 0, isSlope: false, collectGrass: true, disposeBioWaste: true },
     ] as ServiceItem[]
   });
 
@@ -408,52 +408,20 @@ export default function App() {
 
       let labelAddition = "";
       if (item.service === "Sekání trávy") {
-        if (item.subOption?.includes("sekačkou")) {
-          if (item.subOption.includes("do 10 cm")) {
-            if (item.disposeBioWaste) {
-              basePrice = 2.5;
-              labelAddition = " + likvidace bioodpadu";
-            } else {
-              basePrice = 2;
-            }
-          } else if (item.subOption.includes("10–15 cm")) {
-            if (!item.disposeBioWaste) {
-              basePrice = 3.5;
-            } else {
-              basePrice = 4.5;
-              labelAddition = " + likvidace bioodpadu";
-            }
-          } else if (item.subOption.includes("15–20 cm")) {
-            if (!item.disposeBioWaste) {
-              basePrice = 6.5;
-            } else {
-              basePrice = 8;
-              labelAddition = " + likvidace bioodpadu";
-            }
-          }
-        } else if (item.subOption?.includes("Křovinořez")) {
-          if (item.subOption.includes("do 25 cm")) {
-            if (item.disposeBioWaste) {
-              basePrice = 11;
-              labelAddition = " + hrabání a likvidace";
-            } else {
-              basePrice = 6;
-            }
-          } else if (item.subOption.includes("30–50 cm")) {
-            if (item.disposeBioWaste) {
-              basePrice = 15;
-              labelAddition = " + hrabání a likvidace";
-            } else {
-              basePrice = 9;
-            }
-          } else if (item.subOption.includes("50–100 cm")) {
-            if (item.disposeBioWaste) {
-              basePrice = 23;
-              labelAddition = " + hrabání a likvidace";
-            } else {
-              basePrice = 16;
-            }
-          }
+        const isCollect = item.collectGrass !== false;
+        if (item.subOption?.includes("Do 7 cm") || item.subOption?.includes("udržovaný") || item.subOption?.includes("Udržovaný")) {
+          basePrice = isCollect ? 3.5 : 2.5;
+        } else if (item.subOption?.includes("Po kotníky")) {
+          basePrice = isCollect ? 4.2 : 3;
+        } else if (item.subOption?.includes("Po lýtka")) {
+          basePrice = isCollect ? 5 : 3.5;
+        } else if (item.subOption?.includes("Po kolena")) {
+          basePrice = isCollect ? 8 : 5;
+        } else if (item.subOption?.includes("Do pasu")) {
+          basePrice = isCollect ? 10 : 7;
+        }
+        if (isCollect) {
+          labelAddition = " + sběr";
         }
       }
 
@@ -481,17 +449,15 @@ export default function App() {
       if (item.disposeBioWaste) {
         let factor = 0;
         if (item.service === "Sekání trávy") {
-          if (item.subOption?.includes("do 10 cm")) {
+          if (item.subOption?.includes("Do 7 cm") || item.subOption?.includes("udržovaný") || item.subOption?.includes("Udržovaný")) {
             factor = 0.001;
-          } else if (item.subOption?.includes("10–15 cm")) {
+          } else if (item.subOption?.includes("Po kotníky")) {
             factor = 0.0015;
-          } else if (item.subOption?.includes("15–20 cm")) {
-            factor = 0.002;
-          } else if (item.subOption?.includes("do 25 cm")) {
+          } else if (item.subOption?.includes("Po lýtka")) {
             factor = 0.0025;
-          } else if (item.subOption?.includes("30–50 cm")) {
+          } else if (item.subOption?.includes("Po kolena")) {
             factor = 0.004;
-          } else if (item.subOption?.includes("50–100 cm")) {
+          } else if (item.subOption?.includes("Do pasu")) {
             factor = 0.008;
           } else {
             factor = 0.003;
@@ -606,52 +572,20 @@ export default function App() {
 
       let lineLabelAddition = "";
       if (item.service === "Sekání trávy") {
-        if (item.subOption?.includes("sekačkou")) {
-          if (item.subOption.includes("do 10 cm")) {
-            if (item.disposeBioWaste) {
-              unitPrice = 2.5;
-              lineLabelAddition = " + likvidace bioodpadu";
-            } else {
-              unitPrice = 2;
-            }
-          } else if (item.subOption.includes("10–15 cm")) {
-            if (!item.disposeBioWaste) {
-              unitPrice = 3.5;
-            } else {
-              unitPrice = 4.5;
-              lineLabelAddition = " + likvidace bioodpadu";
-            }
-          } else if (item.subOption.includes("15–20 cm")) {
-            if (!item.disposeBioWaste) {
-              unitPrice = 6.5;
-            } else {
-              unitPrice = 8;
-              lineLabelAddition = " + likvidace bioodpadu";
-            }
-          }
-        } else if (item.subOption?.includes("Křovinořez")) {
-          if (item.subOption.includes("do 25 cm")) {
-            if (item.disposeBioWaste) {
-              unitPrice = 11;
-              lineLabelAddition = " + hrabání a likvidace";
-            } else {
-              unitPrice = 6;
-            }
-          } else if (item.subOption.includes("30–50 cm")) {
-            if (item.disposeBioWaste) {
-              unitPrice = 15;
-              lineLabelAddition = " + hrabání a likvidace";
-            } else {
-              unitPrice = 9;
-            }
-          } else if (item.subOption.includes("50–100 cm")) {
-            if (item.disposeBioWaste) {
-              unitPrice = 23;
-              lineLabelAddition = " + hrabání a likvidace";
-            } else {
-              unitPrice = 16;
-            }
-          }
+        const isCollect = item.collectGrass !== false;
+        if (item.subOption?.includes("Do 7 cm") || item.subOption?.includes("udržovaný") || item.subOption?.includes("Udržovaný")) {
+          unitPrice = isCollect ? 3.5 : 2.5;
+        } else if (item.subOption?.includes("Po kotníky")) {
+          unitPrice = isCollect ? 4.2 : 3;
+        } else if (item.subOption?.includes("Po lýtka")) {
+          unitPrice = isCollect ? 5 : 3.5;
+        } else if (item.subOption?.includes("Po kolena")) {
+          unitPrice = isCollect ? 8 : 5;
+        } else if (item.subOption?.includes("Do pasu")) {
+          unitPrice = isCollect ? 10 : 7;
+        }
+        if (isCollect) {
+          lineLabelAddition = " + sběr";
         }
       }
 
@@ -674,17 +608,15 @@ export default function App() {
       if (item.disposeBioWaste) {
         let factor = 0;
         if (item.service === "Sekání trávy") {
-          if (item.subOption?.includes("do 10 cm")) {
+          if (item.subOption?.includes("Do 7 cm") || item.subOption?.includes("udržovaný") || item.subOption?.includes("Udržovaný")) {
             factor = 0.001;
-          } else if (item.subOption?.includes("10–15 cm")) {
+          } else if (item.subOption?.includes("Po kotníky")) {
             factor = 0.0015;
-          } else if (item.subOption?.includes("15–20 cm")) {
-            factor = 0.002;
-          } else if (item.subOption?.includes("do 25 cm")) {
+          } else if (item.subOption?.includes("Po lýtka")) {
             factor = 0.0025;
-          } else if (item.subOption?.includes("30–50 cm")) {
+          } else if (item.subOption?.includes("Po kolena")) {
             factor = 0.004;
-          } else if (item.subOption?.includes("50–100 cm")) {
+          } else if (item.subOption?.includes("Do pasu")) {
             factor = 0.008;
           } else {
             factor = 0.003;
@@ -829,7 +761,7 @@ export default function App() {
           psc: '',
           address: '',
           items: [
-            { id: Math.random().toString(36).substr(2, 9), service: "Sekání trávy", quantity: 0, subOption: "Nízká tráva sekačkou (do 10 cm)", isSlope: false, disposeBioWaste: true },
+            { id: Math.random().toString(36).substr(2, 9), service: "Sekání trávy", quantity: 0, subOption: "Do 7 cm (udržovaný trávník)", isSlope: false, disposeBioWaste: true },
           ]
         });
       }, 3000);
@@ -931,6 +863,7 @@ export default function App() {
                                       service: newService,
                                       subOption: newConfig?.subOptions ? newConfig.subOptions[0].label : undefined,
                                       isSlope: false,
+                                      collectGrass: true,
                                       disposeBioWaste: true,
                                       quantity: newService === "Žádná" ? 0 : item.quantity
                                     };
@@ -975,24 +908,44 @@ export default function App() {
                                     }}
                                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 focus:border-brand-400 outline-none transition-all font-bold text-base"
                                   />
-                                  {config?.bioWasteFactor && (
-                                    <div className="flex items-center justify-end mt-1">
-                                      <label className="flex items-center gap-2 cursor-pointer group">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Likvidace odpadu</span>
-                                        <div className="relative inline-flex items-center cursor-pointer">
-                                          <input 
-                                            type="checkbox" 
-                                            className="sr-only peer" 
-                                            checked={item.disposeBioWaste}
-                                            onChange={(e) => {
-                                              const newItems = [...formData.items];
-                                              newItems[index] = { ...item, disposeBioWaste: e.target.checked };
-                                              setFormData({...formData, items: newItems});
-                                            }}
-                                          />
-                                          <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
-                                        </div>
-                                      </label>
+                                  {(item.service === "Sekání trávy" || config?.bioWasteFactor) && (
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 px-1">
+                                      {item.service === "Sekání trávy" && (
+                                        <label className="flex items-center gap-2 cursor-pointer group">
+                                          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Sběr trávy</span>
+                                          <div className="relative inline-flex items-center cursor-pointer">
+                                            <input 
+                                              type="checkbox" 
+                                              className="sr-only peer" 
+                                              checked={item.collectGrass !== false}
+                                              onChange={(e) => {
+                                                const newItems = [...formData.items];
+                                                newItems[index] = { ...item, collectGrass: e.target.checked };
+                                                setFormData({...formData, items: newItems});
+                                              }}
+                                            />
+                                            <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
+                                          </div>
+                                        </label>
+                                      )}
+                                      {config?.bioWasteFactor && (
+                                        <label className="flex items-center gap-2 cursor-pointer group">
+                                          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Likvidace odpadu</span>
+                                          <div className="relative inline-flex items-center cursor-pointer">
+                                            <input 
+                                              type="checkbox" 
+                                              className="sr-only peer" 
+                                              checked={item.disposeBioWaste}
+                                              onChange={(e) => {
+                                                const newItems = [...formData.items];
+                                                newItems[index] = { ...item, disposeBioWaste: e.target.checked };
+                                                setFormData({...formData, items: newItems});
+                                              }}
+                                            />
+                                            <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
+                                          </div>
+                                        </label>
+                                      )}
                                     </div>
                                   )}
                                 </div>
@@ -1018,24 +971,44 @@ export default function App() {
                                     }}
                                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 focus:border-brand-400 outline-none transition-all font-bold text-base"
                                   />
-                                  {config?.bioWasteFactor && (
-                                    <div className="flex items-center gap-2 mt-1 px-1">
-                                      <label className="flex items-center gap-2 cursor-pointer group">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Likvidace odpadu</span>
-                                        <div className="relative inline-flex items-center cursor-pointer">
-                                          <input 
-                                            type="checkbox" 
-                                            className="sr-only peer" 
-                                            checked={item.disposeBioWaste}
-                                            onChange={(e) => {
-                                              const newItems = [...formData.items];
-                                              newItems[index] = { ...item, disposeBioWaste: e.target.checked };
-                                              setFormData({...formData, items: newItems});
-                                            }}
-                                          />
-                                          <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
-                                        </div>
-                                      </label>
+                                  {(item.service === "Sekání trávy" || config?.bioWasteFactor) && (
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 px-1">
+                                      {item.service === "Sekání trávy" && (
+                                        <label className="flex items-center gap-2 cursor-pointer group">
+                                          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Sběr trávy</span>
+                                          <div className="relative inline-flex items-center cursor-pointer">
+                                            <input 
+                                              type="checkbox" 
+                                              className="sr-only peer" 
+                                              checked={item.collectGrass !== false}
+                                              onChange={(e) => {
+                                                const newItems = [...formData.items];
+                                                newItems[index] = { ...item, collectGrass: e.target.checked };
+                                                setFormData({...formData, items: newItems});
+                                              }}
+                                            />
+                                            <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
+                                          </div>
+                                        </label>
+                                      )}
+                                      {config?.bioWasteFactor && (
+                                        <label className="flex items-center gap-2 cursor-pointer group">
+                                          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-500 transition-colors">Likvidace odpadu</span>
+                                          <div className="relative inline-flex items-center cursor-pointer">
+                                            <input 
+                                              type="checkbox" 
+                                              className="sr-only peer" 
+                                              checked={item.disposeBioWaste}
+                                              onChange={(e) => {
+                                                const newItems = [...formData.items];
+                                                newItems[index] = { ...item, disposeBioWaste: e.target.checked };
+                                                setFormData({...formData, items: newItems});
+                                              }}
+                                            />
+                                            <div className="w-8 h-4 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
+                                          </div>
+                                        </label>
+                                      )}
                                     </div>
                                   )}
                                 </div>
@@ -1647,12 +1620,12 @@ export default function App() {
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <motion.div 
             animate={{ 
-              scale: [1, 1.08, 1.04, 1],
-              x: ["0%", "-2%", "1.5%", "0%"],
-              y: ["0%", "-2%", "1%", "0%"]
+              scale: [1, 1.04],
+              x: ["0%", "-1%"],
+              y: ["0%", "-0.5%"]
             }}
             transition={{ 
-              duration: 12, 
+              duration: 16, 
               repeat: Infinity, 
               repeatType: "reverse",
               ease: "easeInOut" 
@@ -1669,16 +1642,16 @@ export default function App() {
           
           {/* Floating leaves/greenery */}
           <motion.div 
-            animate={{ y: [0, -30, 0], rotate: [0, 15, 0] }}
-            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-[8%] right-[2%] md:right-[5%] text-brand-400 opacity-30 md:opacity-50 z-0"
+            animate={{ y: [0, -12, 0], rotate: [0, 6, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-[8%] right-[2%] md:right-[5%] text-brand-400 opacity-30 md:opacity-50 z-0 pointer-events-none"
           >
             <Leaf className="w-10 h-10 md:w-20 lg:w-32 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
           </motion.div>
           <motion.div 
-            animate={{ y: [0, 30, 0], rotate: [0, -15, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-[5%] left-[2%] md:left-[5%] text-brand-400 opacity-30 md:opacity-50 z-0"
+            animate={{ y: [0, 12, 0], rotate: [0, -6, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-[5%] left-[2%] md:left-[5%] text-brand-400 opacity-30 md:opacity-50 z-0 pointer-events-none"
           >
             <Trees className="w-14 h-14 md:w-28 lg:w-40 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
           </motion.div>
