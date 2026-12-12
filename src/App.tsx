@@ -797,14 +797,7 @@ export default function App() {
               <ArrowRight className="rotate-180" size={20} />
               Zpět na úvod
             </button>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-brand-400 rounded-lg flex items-center justify-center text-white">
-                <Leaf size={20} />
-              </div>
-              <span className="text-lg font-bold tracking-tight text-stone-900">
-                Zahrady <span className="text-brand-500">LBC</span>
-              </span>
-            </div>
+            <img src="/zahrady-lbc-logo.png" alt="Zahrady LBC" className="h-9 w-auto" width="491" height="120" />
           </div>
         </nav>
 
@@ -1509,12 +1502,7 @@ export default function App() {
             }} 
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
-            <div className="w-9 h-9 bg-brand-400 rounded-xl flex items-center justify-center text-white shadow-lg shadow-brand-400/20">
-              <Leaf size={20} />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-stone-900">
-              Zahrady <span className="text-brand-400">LBC</span>
-            </span>
+            <img src="/zahrady-lbc-logo.png" alt="Zahrady LBC" className="h-10 w-auto" width="491" height="120" />
           </button>
 
           {/* Desktop Nav */}
@@ -2227,12 +2215,7 @@ export default function App() {
       <footer className="bg-stone-50 text-stone-500 py-6 px-6 border-t border-stone-200">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <a href="#o-nás" className="flex items-center gap-2 hover:opacity-80 transition-opacity group">
-            <div className="w-10 h-10 bg-brand-500 rounded-lg flex items-center justify-center text-white shadow-sm">
-              <Leaf size={22} />
-            </div>
-            <span className="text-xl font-bold text-stone-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)]">
-              Zahrady <span className="text-brand-400 text-outline-sm">LBC</span>
-            </span>
+            <img src="/zahrady-lbc-logo.png" alt="Zahrady LBC" className="h-11 w-auto" width="491" height="120" />
           </a>
           
           <div className="text-center md:text-left">
